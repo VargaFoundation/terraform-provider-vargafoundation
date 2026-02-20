@@ -1,0 +1,22 @@
+package main
+
+import (
+	"context"
+	"log"
+
+	"github.com/VargaFoundation/terraform-provider-vargafoundation/internal/provider"
+	"github.com/hashicorp/terraform-plugin-framework/providerserver"
+)
+
+var version = "dev"
+
+func main() {
+	opts := providerserver.ServeOpts{
+		Address: "registry.terraform.io/vargafoundation/vargafoundation",
+	}
+
+	err := providerserver.Serve(context.Background(), provider.New(version), opts)
+	if err != nil {
+		log.Fatal(err.Error())
+	}
+}
